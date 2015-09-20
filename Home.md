@@ -21,5 +21,5 @@ The binaries can be downloaded from [Maven Central](http://search.maven.org/).
 ```
 ###sbt
 ```
-"org.dmonix.functional" %% "java-scala-utils" % "1.0"
+"org.dmonix.functional" %% "java-scala-utils-converter" % "1.0"
 ```
