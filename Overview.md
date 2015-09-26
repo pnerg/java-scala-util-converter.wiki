@@ -20,12 +20,34 @@ import javascalautils.converters.JavaScalaUtilConverters._
 ```
 
 ### Code Examples
+
+*Option*
 ``` scala
 import javascalautils.converters.JavaScalaUtilConverters._
-import javascalautils.{Some => JSome}
+import javascalautils.{Some => JSome, None => JNone}
 
+//Java -> Scala
 val optionSome = asScalaOption(new JSome("Some is never None"))
+val optionNone = asScalaOption(new JNone())
+
+//Scala -> Java
 val joptionSome = asJavaOption(Some("Some is never None"))
+val joptionNone = asJavaOption(None)
+```
+
+*Try*
+
+``` scala
+import javascalautils.converters.JavaScalaUtilConverters._
+import javascalautils.{Try => JTry, Success => JSuccess, Failure => JFailure}
+
+//Java -> Scala
+val trySuccess = asScalaTry(new JSuccess("Success is never a Failure"))
+val tryFailure = asScalaTry(new JFailure(new Exception("Error, terror")))
+
+//Scala -> Java
+val jTryFailure = asJavaTry(Failure(new Exception("Error, terror!!!")))
+val jTrySuccess = asJavaTry(Success("Success is not Failure"))
 ```
 
 ## Implicit Conversions
@@ -48,10 +70,31 @@ import javascalautils.converters.JavaScalaUtilImplicits._
 ```
 
 ### Code Examples
+*Option*
 ``` scala
 import javascalautils.converters.JavaScalaUtilImplicits._
-import javascalautils.{Some => JSome}
+import javascalautils.{Some => JSome, None => JNone}
 
+//Java -> Scala
 val some = new JSome("Some is never None").asScala
+val optionNone = new JNone().asScala
+
+//Scala -> Java
 val jsome = Some("Some is never None").asJava
+val joptionNone = None.asJava
+```
+
+*Try*
+
+``` scala
+import javascalautils.converters.JavaScalaUtilImplicits._
+import javascalautils.{Try => JTry, Success => JSuccess, Failure => JFailure}
+
+//Java -> Scala
+val trySuccess = new JSuccess("Success is never a Failure").asScala
+val tryFailure = new JFailure(new Exception("Error, terror")).asScala
+
+//Scala -> Java
+val jTryFailure = Failure(new Exception("Error, terror!!!")).asJava
+val jTrySuccess = Success("Success is not Failure").asJava
 ```
