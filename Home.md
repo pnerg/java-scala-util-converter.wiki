@@ -15,11 +15,11 @@ The binaries can be downloaded from [Maven Central](http://search.maven.org/).
 <dependency>
   <groupId>org.dmonix.functional</groupId>
   <artifactId>java-scala-utils-converter_2.11</artifactId>
-  <version>1.0</version>
+  <version>1.0.1</version>
 </dependency>
 
 ```
 ###sbt
 ```
-"org.dmonix.functional" %% "java-scala-utils-converter" % "1.0"
+"org.dmonix.functional" %% "java-scala-utils-converter" % "1.0.1"
 ```
